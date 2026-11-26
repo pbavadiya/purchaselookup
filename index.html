@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Purchase Lookup</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Purchase Lookup">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f5f2">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <button class="tab active" data-view="search">Search</button>
+    <button class="tab" data-view="import">Import</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-search" class="view active">
+    <div class="searchbar">
+      <input id="q" type="search" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off"
+             spellcheck="false" placeholder="Item # or name, e.g. jojoba oil">
+    </div>
+    <p id="hint" class="hint"></p>
+    <div id="results"></div>
+  </section>
+
+  <section id="view-import" class="view">
+    <div class="card">
+      <h2>Your data</h2>
+      <div id="stats" class="stats">Loading…</div>
+      <p class="muted">Saved only on this phone.</p>
+    </div>
+
+    <div class="card">
+      <h2>Import receipts</h2>
+      <ol class="steps">
+        <li>In Safari, sign in to the store's website and open your <b>orders and purchases</b>.</li>
+        <li>Tap the <b>Receipts → My App</b> bookmark, then tap <b>Copy receipts</b>.</li>
+        <li>Come back here and tap <b>Paste receipts</b>.</li>
+      </ol>
+      <button id="paste" class="primary">Paste receipts</button>
+      <p id="paste-msg" class="msg"></p>
+      <details>
+        <summary>Paste didn't work?</summary>
+        <p class="muted">Touch and hold the box, tap Paste, then tap Import.</p>
+        <textarea id="paste-manual" rows="3" placeholder="Paste here"></textarea>
+        <button id="paste-manual-go" class="secondary">Import</button>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Upload a file</h2>
+      <p class="muted">A file from the bookmark's <b>Download file</b> button, or a backup.</p>
+      <input id="file" type="file" accept=".json,application/json,text/plain">
+      <p id="upload-msg" class="msg"></p>
+    </div>
+
+    <div class="card">
+      <h2>Backup</h2>
+      <p class="muted">All your receipts in one file. Save it to Files or iCloud Drive; upload it above to restore.</p>
+      <button id="backup" class="secondary">Download backup</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="receipt" class="receipt">
+  <div id="receipt-body"></div>
+  <form method="dialog" class="row"><button value="close" class="secondary">Close</button></form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
